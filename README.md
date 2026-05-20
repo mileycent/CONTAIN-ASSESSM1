@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Much-To-Do Backend Application 🚀
 
 A containerized, multi-replica Go microservice architecture deployed onto a localized Kubernetes engine using automation pipelines. This repository contains the configuration blueprints and deployment playbooks required to orchestrate the storage, caching, and routing planes securely.
@@ -35,3 +36,6 @@ The deployment lifecycle is managed via automated scripting frameworks to guaran
 Spin up the Kind cluster instance with mapped ingress-ready nodes and port-forward configurations:
 ```bash
 ./kind.exe create cluster --config kind-config.yaml --name muchtodo-cluster
+=======
+# CONTAIN-ASSESSM1
+>>>>>>> a120d601ea7102f484def403d50d7c7ec51bf08b
