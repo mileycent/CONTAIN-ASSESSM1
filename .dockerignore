@@ -1,0 +1,21 @@
+# Git
+.git
+.gitignore
+
+# Environment secrets
+.env
+*.local
+
+# Development / OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local build artifacts and dependencies
+bin/
+obj/
+vendor/
+
+# Test outputs
+coverage.out

@@ -1,0 +1,74 @@
+services:
+  # ========================================================
+  # Backend API Service
+  # ========================================================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: much-to-do-api
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - MONGO_URI=mongodb://mongodb:27017/muchtodo
+      - DB_NAME=muchtodo
+      - JWT_SECRET_KEY=yoursupersecretlongrandomstringhereforlocaldev
+      - ENABLE_CACHE=true
+      - REDIS_ADDR=redis:6379
+    restart: unless-stopped
+    networks:
+      - app-network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ========================================================
+  # MongoDB Database Service
+  # ========================================================
+  mongodb:
+    image: mongo:6.0
+    container_name: much-to-do-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ========================================================
+  # Redis Cache Service
+  # ========================================================
+  redis:
+    image: redis:7.2-alpine
+    container_name: much-to-do-cache
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+# ========================================================
+# Network and Volume Declarations
+# ========================================================
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    driver: local
